@@ -453,15 +453,31 @@ SRNs网络结构如下图所示：
 ![](img/ch6/figure_6.6.4_2.png)
 
 ### 6.13.4 Gated Recurrent Unit Recurrent Neural Networks
-GRUs是一般的RNNs的变型版本，其主要是从以下两个方面进行改进。
+门控循环单元（GRU）用重置门和更新门控制历史信息的传递。以下将 [Cho 等人的原始论文](https://aclanthology.org/D14-1179.pdf) 中的公式（5）至（8）写成向量形式，候选状态的激活函数取 $\tanh$。$\sigma$ 表示 sigmoid 函数，$\odot$ 表示逐元素相乘。
 
-1. 以语句为例，序列中不同单词处的数据对当前隐藏层状态的影响不同，越前面的影响越小，即每个之前状态对当前的影响进行了距离加权，距离越远，权值越小。
+首先，根据当前输入 $x_t$ 和上一时刻的隐藏状态 $h_{t-1}$ 计算重置门 $r_t$ 和更新门 $z_t$。
 
-2. 在产生误差error时，其可能是由之前某一个或者几个单词共同造成，所以应当对对应的单词weight进行更新。GRUs的结构如下图所示。GRUs首先根据当前输入单词向量word vector以及前一个隐藏层状态hidden state计算出update gate和reset gate。再根据reset gate、当前word vector以及前一个hidden state计算新的记忆单元内容(new memory content)。当reset gate为1的时候，new memory content忽略之前所有memory content，最终的memory是由之前的hidden state与new memory content一起决定。
+$$
+r_t = \sigma(W_r x_t + U_r h_{t-1})
+$$
 
-![](img/ch6/figure_6.6.5_1.png)
+$$
+z_t = \sigma(W_z x_t + U_z h_{t-1})
+$$
 
+重置门决定计算候选隐藏状态 $\tilde{h}_t$ 时使用多少历史信息。$r_t$ 的某个分量越接近 0，上一时刻隐藏状态中对应分量对候选状态的直接影响就越小。
 
+$$
+\tilde{h}_t = \tanh(W x_t + U(r_t \odot h_{t-1}))
+$$
+
+更新门再将上一时刻的隐藏状态与候选隐藏状态逐元素加权求和。
+
+$$
+h_t = z_t \odot h_{t-1} + (1 - z_t) \odot \tilde{h}_t
+$$
+
+因此，即使重置门的所有分量都接近 0，更新门仍可保留历史信息。例如，当 $z_t$ 的某个分量接近 1 时，$h_t$ 的对应分量就接近 $h_{t-1}$ 的对应分量。
 
 ### 6.13.5 Bidirectional LSTMs
 1. 与bidirectional RNNs 类似，bidirectional LSTMs有两层LSTMs。一层处理过去的训练信息，另一层处理将来的训练信息。
