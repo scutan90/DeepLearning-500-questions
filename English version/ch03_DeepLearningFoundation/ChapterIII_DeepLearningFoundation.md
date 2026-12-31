@@ -164,7 +164,7 @@ As shown in the figure above, the input layer has three nodes, which we numbered
 In order to calculate the output value of node 4, we must first get the output values ​​of all its upstream nodes (ie nodes 1, 2, 3). Nodes 1, 2, and 3 are nodes of the input layer, so their output value is the input vector itself. According to the corresponding relationship in the above picture, you can see that the output values ​​of nodes 1, 2, and 3 are $ x_1, x_2, x_3 $, respectively.
 
 $$
-A_4 = \sigma(w^T \cdot a) = \sigma(w_{41}x_4 + w_{42}x_2 + w_{43}a_3 + w_{4b})
+a_4 = \sigma(w_{41}x_1 + w_{42}x_2 + w_{43}x_3 + w_{4b})
 $$
 
 Where $ w_{4b} $ is the offset of node 4.
@@ -174,12 +174,12 @@ Similarly, we can continue to calculate the output values ​​of nodes 5, 6, a
 Calculate the output value of node 8 of the output layer $ y_1 $:
 
 $$
-Y_1 = \sigma(w^T \cdot a) = \sigma(w_{84}A_4 + w_{85}a_5 + w_{86}a_6 + w_{87}a_7 + w_{8b})
+y_1 = \sigma(w_{84}a_4 + w_{85}a_5 + w_{86}a_6 + w_{87}a_7 + w_{8b})
 $$
 
 Where $ w_{8b} $ is the offset of node 8.
 
-For the same reason, we can also calculate $ y_2 $. So that the output values ​​of all the nodes in the output layer are calculated, we get the output vector $ y_1, y_2 $ of the neural network when the input vectors $ x_1, x_2, x_3, x_4 $. Here we also see that the output vector has the same number of dimensions as the output layer neurons.
+We calculate $ y_2 $ in the same way. For the input vector $ (x_1, x_2, x_3) $, the network produces the output vector $ (y_1, y_2) $. Each output neuron contributes one component.
 
 ### 3.2.3 How to calculate the output value of convolutional neural network?
 
